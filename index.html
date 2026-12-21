@@ -189,12 +189,12 @@
 
         <!-- Feature Portrait + Music Deck -->
         <div class="mt-12 grid md:grid-cols-12 gap-8 items-start reveal">
-            <div class="md:col-span-7 group interactive cursor-pointer" onclick="openDrawer('media/photo-city.jpg', '01 — City View')">
+            <div class="md:col-span-7 group interactive cursor-pointer" onclick="openDrawer('photo-city.jpg', '01 — City View')">
                 <div class="aspect-[16/9] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
                     <img src="media/photo-city.jpg" alt="Alikhan overlooking the city" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-700" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                     <div class="hidden text-center p-8">
-                        <p class="font-serif italic text-xl text-muted">Save image as <span class="underline">media/photo-city.jpg</span></p>
-                        <p class="text-[11px] uppercase tracking-[0.16em] text-muted mt-2">Create a "media" folder next to index.html</p>
+                        <p class="font-serif italic text-xl text-muted">Save image as <span class="underline">photo-city.jpg</span></p>
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-muted mt-2">Create a folder next to index.html</p>
                     </div>
                     <span class="absolute bottom-4 right-4 text-[10px] uppercase tracking-[0.16em] bg-paper/90 px-2.5 py-1 border border-line">Click to expand</span>
                 </div>
@@ -218,7 +218,7 @@
                         <span id="track-status" class="text-[10px] uppercase tracking-[0.14em] text-muted">Ready</span>
                     </div>
                     <p class="text-xs text-muted leading-relaxed">
-                        Save your audio file to <code class="bg-paper px-1.5 py-0.5 border border-line">media/music.mp3</code> so it plays automatically on load or first click.
+                        Save your audio file to <code class="bg-paper px-1.5 py-0.5 border border-line">music.mp3</code> so it plays automatically on load or first click.
                     </p>
                     <button onclick="toggleAudio()" class="interactive inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] font-medium bg-ink text-paper px-4 py-2 hover:bg-muted transition-colors">
                         <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
@@ -366,10 +366,10 @@
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <article onclick="openDrawer('media/photo-beanie.jpg', 'Photo 01 — Beanie &amp; Jacket')" class="interactive cursor-pointer group reveal">
+            <article onclick="openDrawer('photo-beanie.jpg', 'Photo 01 — Beanie &amp; Jacket')" class="interactive cursor-pointer group reveal">
                 <div class="aspect-[4/5] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
-                    <img src="media/photo-beanie.jpg" alt="Alikhan in beanie and dark jacket" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <span class="hidden text-xs text-muted p-4 text-center">media/photo-beanie.jpg</span>
+                    <img src="photo-beanie.jpg" alt="Alikhan in beanie and dark jacket" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="hidden text-xs text-muted p-4 text-center">photo-beanie.jpg</span>
                 </div>
                 <div class="flex justify-between items-baseline pt-3 border-t border-line mt-3">
                     <h4 class="font-display font-medium text-sm">Portrait I</h4>
@@ -377,10 +377,10 @@
                 </div>
             </article>
 
-            <article onclick="openDrawer('media/photo-city.jpg', 'Photo 02 — City Panorama')" class="interactive cursor-pointer group reveal">
+            <article onclick="openDrawer('photo-city.jpg', 'Photo 02 — City Panorama')" class="interactive cursor-pointer group reveal">
                 <div class="aspect-[4/5] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
-                    <img src="media/photo-city.jpg" alt="Alikhan by window overlooking city" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <span class="hidden text-xs text-muted p-4 text-center">media/photo-city.jpg</span>
+                    <img src="photo-city.jpg" alt="Alikhan by window overlooking city" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="hidden text-xs text-muted p-4 text-center">photo-city.jpg</span>
                 </div>
                 <div class="flex justify-between items-baseline pt-3 border-t border-line mt-3">
                     <h4 class="font-display font-medium text-sm">City View</h4>
@@ -388,10 +388,10 @@
                 </div>
             </article>
 
-            <article onclick="openDrawer('media/photo-hallway.jpg', 'Photo 03 — Hallway')" class="interactive cursor-pointer group reveal">
+            <article onclick="openDrawer('photo-hallway.jpg', 'Photo 03 — Hallway')" class="interactive cursor-pointer group reveal">
                 <div class="aspect-[4/5] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
-                    <img src="media/photo-hallway.jpg" alt="Alikhan in hallway" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <span class="hidden text-xs text-muted p-4 text-center">media/photo-hallway.jpg</span>
+                    <img src="photo-hallway.jpg" alt="Alikhan in hallway" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="hidden text-xs text-muted p-4 text-center">photo-hallway.jpg</span>
                 </div>
                 <div class="flex justify-between items-baseline pt-3 border-t border-line mt-3">
                     <h4 class="font-display font-medium text-sm">Hallway</h4>
@@ -399,10 +399,10 @@
                 </div>
             </article>
 
-            <article onclick="openDrawer('media/photo-classroom.jpg', 'Photo 04 — Presentation Board')" class="interactive cursor-pointer group reveal">
+            <article onclick="openDrawer('photo-classroom.jpg', 'Photo 04 — Presentation Board')" class="interactive cursor-pointer group reveal">
                 <div class="aspect-[4/5] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
-                    <img src="media/photo-classroom.jpg" alt="Alikhan in classroom" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <span class="hidden text-xs text-muted p-4 text-center">media/photo-classroom.jpg</span>
+                    <img src="photo-classroom.jpg" alt="Alikhan in classroom" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="hidden text-xs text-muted p-4 text-center">photo-classroom.jpg</span>
                 </div>
                 <div class="flex justify-between items-baseline pt-3 border-t border-line mt-3">
                     <h4 class="font-display font-medium text-sm">Session</h4>
