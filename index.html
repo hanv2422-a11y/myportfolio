@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alikhan — Selected Works &amp; Personal Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        paper: '#F4F3EF',
+                        ink: '#111110',
+                        muted: '#6E6D68',
+                        line: '#D9D7CE',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F3EF;
+            color: #111110;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #111110;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            transform: translate(-50%, -50%);
+            transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease;
+        }
+        .cursor-dot.hovering {
+            width: 44px;
+            height: 44px;
+            background: rgba(17, 17, 16, 0.08);
+            border: 1px solid #111110;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #111110;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .chapter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .chapter.open .chapter-content {
+            max-height: 520px;
+        }
+        .chapter.open .chapter-icon {
+            transform: rotate(45deg);
+        }
+
+        .bar {
+            width: 2px;
+            background: #111110;
+            height: 4px;
+            transition: height 0.2s ease;
+        }
+        .is-playing .bar:nth-child(1) { animation: wave 0.8s infinite ease-in-out; }
+        .is-playing .bar:nth-child(2) { animation: wave 0.6s infinite ease-in-out 0.15s; }
+        .is-playing .bar:nth-child(3) { animation: wave 1.0s infinite ease-in-out 0.3s; }
+        @keyframes wave {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ink selection:text-paper">
+
+    <div class="grain"></div>
+    <div id="cursor" class="cursor-dot hidden md:block"></div>
+
+    <!-- Your Attached The Neighbourhood Audio Track -->
+    <audio id="bg-music" src="media/music.mp3" loop autoplay preload="auto"></audio>
+
+    <!-- Header -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-paper/85 backdrop-blur-md border-b border-line">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+            <a href="#top" class="interactive font-display font-bold tracking-tight text-sm uppercase flex items-center gap-2">
+                Alikhan <span class="text-muted font-normal">— KZ</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.14em] font-medium text-ink">
+                <a href="#profile" class="nav-link interactive">Profile</a>
+                <a href="#chronicle" class="nav-link interactive">Chronicle</a>
+                <a href="#notes" class="nav-link interactive">Highlights</a>
+                <a href="#archive" class="nav-link interactive">Photos</a>
+                <a href="#contact" class="nav-link interactive">Meet Up</a>
+            </nav>
+
+            <button id="audio-btn" onclick="toggleAudio()" class="interactive flex items-center gap-2.5 text-[11px] uppercase tracking-[0.15em] font-medium px-3 py-1.5 border border-line hover:border-ink transition-colors">
+                <div id="sound-bars" class="flex items-end gap-[2px] h-3.5">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <span id="audio-label">Sound</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="pt-32 md:pt-44 pb-16 px-6 md:px-12 max-w-[1400px] mx-auto">
+        <div class="grid md:grid-cols-12 gap-10 items-end border-b border-line pb-16">
+            <div class="md:col-span-8 reveal active">
+                <p class="text-xs uppercase tracking-[0.2em] text-muted mb-6">Retired Informatics Competitor &bull; 2000 Elo Chess &bull; Research</p>
+                <h1 class="font-display text-[13vw] md:text-[7.2vw] font-medium leading-[0.9] tracking-[-0.04em] text-ink">
+                    Alikhan<br>
+                    <span class="font-serif italic font-normal text-muted">Code, 64 Squares &amp; Horizon.</span>
+                </h1>
+            </div>
+            <div class="md:col-span-4 space-y-6 reveal active">
+                <p class="text-sm md:text-base leading-relaxed text-muted max-w-sm">
+                    Retired from competitive informatics after placing 2nd in KBO in 7th grade and 1st in 8th, now chasing a 2000+ Elo path toward Kazakhstan's national chess team, professor-led research (Pioneer, YYGS), and an Ivy League seat.
+                </p>
+                <div class="flex items-center gap-6 pt-2 text-xs uppercase tracking-[0.14em] font-medium">
+                    <a href="#chronicle" class="interactive border-b border-ink pb-1 hover:text-muted hover:border-muted transition-colors">Read Chronicle</a>
+                    <a href="#archive" class="interactive border-b border-line pb-1 hover:border-ink transition-colors">View Photos</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Portrait + Music Deck -->
+        <div class="mt-12 grid md:grid-cols-12 gap-8 items-start reveal">
+            <div class="md:col-span-7 group interactive cursor-pointer" onclick="openDrawer('media/photo-city.jpg', '01 — City View')">
+                <div class="aspect-[16/9] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
+                    <img src="media/photo-city.jpg" alt="Alikhan overlooking the city" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-700" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="hidden text-center p-8">
+                        <p class="font-serif italic text-xl text-muted">Save image as <span class="underline">media/photo-city.jpg</span></p>
+                        <p class="text-[11px] uppercase tracking-[0.16em] text-muted mt-2">Create a "media" folder next to index.html</p>
+                    </div>
+                    <span class="absolute bottom-4 right-4 text-[10px] uppercase tracking-[0.16em] bg-paper/90 px-2.5 py-1 border border-line">Click to expand</span>
+                </div>
+            </div>
+
+            <div class="md:col-span-5 flex flex-col justify-between space-y-6 text-sm">
+                <div class="border-t border-line pt-4">
+                    <span class="text-[10px] uppercase tracking-[0.18em] text-muted block mb-2">Dossier</span>
+                    <ul class="space-y-2 text-ink font-medium">
+                        <li class="flex justify-between"><span>Informatics</span><span class="text-muted">Retired Competitor</span></li>
+                        <li class="flex justify-between"><span>KBO Olympiad</span><span class="text-muted">2nd (7th) / 1st (8th)</span></li>
+                        <li class="flex justify-between"><span>Chess Rating</span><span class="text-muted">~2000 Elo (Team KZ Goal)</span></li>
+                        <li class="flex justify-between"><span>Research &amp; Uni</span><span class="text-muted">Pioneer, YYGS, Ivy League</span></li>
+                    </ul>
+                </div>
+
+                <!-- Background Music Status -->
+                <div class="border border-line bg-[#E8E6DF]/60 p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] uppercase tracking-[0.18em] text-muted">The Neighbourhood — Mix</span>
+                        <span id="track-status" class="text-[10px] uppercase tracking-[0.14em] text-muted">Ready</span>
+                    </div>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Save your audio file to <code class="bg-paper px-1.5 py-0.5 border border-line">media/music.mp3</code> so it plays automatically on load or first click.
+                    </p>
+                    <button onclick="toggleAudio()" class="interactive inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] font-medium bg-ink text-paper px-4 py-2 hover:bg-muted transition-colors">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                        <span id="btn-label">Toggle Sound</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Marquee -->
+    <div class="border-y border-line py-4 overflow-hidden select-none bg-paper">
+        <div class="marquee-track text-xs uppercase tracking-[0.25em] text-muted font-medium">
+            <span class="mx-8">KBO 2nd (7th Grade) &bull; 1st (8th Grade)</span> &bull;
+            <span class="mx-8">2000 Chess Elo — National Team KZ</span> &bull;
+            <span class="mx-8">Pioneer &amp; YYGS Research</span> &bull;
+            <span class="mx-8">Ivy League Horizon</span> &bull;
+            <span class="mx-8">Open to Meet Nearby</span> &bull;
+            <span class="mx-8">KBO 2nd (7th Grade) &bull; 1st (8th Grade)</span> &bull;
+            <span class="mx-8">2000 Chess Elo — National Team KZ</span> &bull;
+            <span class="mx-8">Pioneer &amp; YYGS Research</span> &bull;
+        </div>
+    </div>
+
+    <!-- Section 01: Profile -->
+    <section id="profile" class="py-24 md:py-32 px-6 md:px-12 max-w-[1400px] mx-auto">
+        <div class="grid md:grid-cols-12 gap-12">
+            <div class="md:col-span-4 reveal">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-muted mb-3">01 / Profile</p>
+                <h2 class="font-display text-3xl md:text-4xl font-medium tracking-tight">Extended Biography</h2>
+            </div>
+            <div class="md:col-span-8 space-y-12 reveal">
+                <p class="font-serif text-3xl md:text-4xl leading-[1.25] text-ink">
+                    From late-night contest terminals to quiet endgame calculations, my life has always lived at the intersection of structured logic, restless ambition, and human connection.
+                </p>
+
+                <div class="grid sm:grid-cols-2 gap-x-12 gap-y-8 border-t border-line pt-10 text-sm">
+                    <div>
+                        <h3 class="text-[11px] uppercase tracking-[0.18em] text-muted mb-2">Retired Olympiad Programmer</h3>
+                        <p class="text-ink leading-relaxed">In informatics olympiads I learned how to compress chaos into clean invariants—earning 2nd place in KBO in 7th grade and claiming 1st place in KBO in 8th grade. Stepping away as a retired competitor wasn't an ending; it cleared space for deeper questions.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-[11px] uppercase tracking-[0.18em] text-muted mb-2">2000 Elo, Research &amp; Ivy League</h3>
+                        <p class="text-ink leading-relaxed">At ~2000 Elo on the chessboard, every game is a negotiation between patience and strike—fueling my dream to represent Kazakhstan on the national team while applying to Pioneer and YYGS for university-professor research toward the Ivy League.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 02: Chronicle -->
+    <section id="chronicle" class="py-24 md:py-32 px-6 md:px-12 max-w-[1400px] mx-auto border-t border-line">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4 reveal">
+            <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-muted mb-3">02 / Chronicle</p>
+                <h2 class="font-display text-4xl md:text-5xl font-medium tracking-tight">Chapters &amp; Ambitions</h2>
+            </div>
+            <p class="text-xs uppercase tracking-[0.16em] text-muted">Click any chapter to expand</p>
+        </div>
+
+        <div class="border-t border-line">
+            <div class="chapter border-b border-line reveal">
+                <button onclick="toggleChapter(this)" class="interactive w-full py-8 flex items-center justify-between text-left group">
+                    <div class="flex items-baseline gap-6 md:gap-12">
+                        <span class="font-serif italic text-xl text-muted">I.</span>
+                        <h3 class="font-display text-2xl md:text-3xl font-medium group-hover:translate-x-2 transition-transform duration-300">KBO Ascent: 2nd in 7th Grade, 1st in 8th Grade</h3>
+                    </div>
+                    <i data-lucide="plus" class="chapter-icon w-6 h-6 text-ink transition-transform duration-300"></i>
+                </button>
+                <div class="chapter-content">
+                    <p class="pb-8 pl-12 md:pl-20 max-w-2xl text-muted text-sm md:text-base leading-relaxed">
+                        Competing across informatics olympiads taught me calm under timers. Taking 2nd place in KBO in 7th grade showed what was possible; winning 1st place in KBO in 8th grade proved that preparation compounds. Now retired from contest coding, I treat algorithms as a lens for real-world systems rather than a scoreboard.
+                    </p>
+                </div>
+            </div>
+
+            <div class="chapter border-b border-line reveal">
+                <button onclick="toggleChapter(this)" class="interactive w-full py-8 flex items-center justify-between text-left group">
+                    <div class="flex items-baseline gap-6 md:gap-12">
+                        <span class="font-serif italic text-xl text-muted">II.</span>
+                        <h3 class="font-display text-2xl md:text-3xl font-medium group-hover:translate-x-2 transition-transform duration-300">2000 Elo &amp; The Kazakhstan National Team Dream</h3>
+                    </div>
+                    <i data-lucide="plus" class="chapter-icon w-6 h-6 text-ink transition-transform duration-300"></i>
+                </button>
+                <div class="chapter-content">
+                    <p class="pb-8 pl-12 md:pl-20 max-w-2xl text-muted text-sm md:text-base leading-relaxed">
+                        Chess is where instinct meets calculation. Holding a ~2000 Elo rating, I love the psychological tension of sharp positions and quiet endgames—and I keep my sights set on earning a place on Kazakhstan's national team.
+                    </p>
+                </div>
+            </div>
+
+            <div class="chapter border-b border-line reveal">
+                <button onclick="toggleChapter(this)" class="interactive w-full py-8 flex items-center justify-between text-left group">
+                    <div class="flex items-baseline gap-6 md:gap-12">
+                        <span class="font-serif italic text-xl text-muted">III.</span>
+                        <h3 class="font-display text-2xl md:text-3xl font-medium group-hover:translate-x-2 transition-transform duration-300">Pioneer, YYGS, Ivy League &amp; Meeting Nearby</h3>
+                    </div>
+                    <i data-lucide="plus" class="chapter-icon w-6 h-6 text-ink transition-transform duration-300"></i>
+                </button>
+                <div class="chapter-content">
+                    <p class="pb-8 pl-12 md:pl-20 max-w-2xl text-muted text-sm md:text-base leading-relaxed">
+                        My goal is to enroll at an Ivy League university, pairing academic rigor with original research through Pioneer, YYGS, and similar programs alongside university professors. Equally important: I value real people—if you're around and see this archive, I'm genuinely open to meeting nearby.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 03: Highlights / Vignettes -->
+    <section id="notes" class="py-24 md:py-32 px-6 md:px-12 max-w-[1400px] mx-auto border-t border-line">
+        <div class="grid md:grid-cols-12 gap-12">
+            <div class="md:col-span-4 reveal">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-muted mb-3">03 / Highlights</p>
+                <h2 class="font-display text-3xl md:text-4xl font-medium tracking-tight">The Terminal &amp; The Board</h2>
+            </div>
+
+            <div class="md:col-span-8 grid sm:grid-cols-2 gap-8 reveal">
+                <div class="border border-line p-6 bg-[#E8E6DF]/40 space-y-3">
+                    <span class="text-[10px] uppercase tracking-[0.18em] text-muted">Chapter Note 01</span>
+                    <h3 class="font-display font-medium text-lg">The Last Contest Terminal</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Having taken silver in 7th grade and gold in 8th at KBO, I stepped back from contest coding with one takeaway: <em>complexity solved; move on to harder questions.</em> I retired the contest badge with curiosity pointed toward bigger boards.
+                    </p>
+                </div>
+
+                <div class="border border-line p-6 bg-[#E8E6DF]/40 space-y-3">
+                    <span class="text-[10px] uppercase tracking-[0.18em] text-muted">Chapter Note 02</span>
+                    <h3 class="font-display font-medium text-lg">The 2000-Rating Midnight Match</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Across quiet winter evenings, every rook-and-pawn endgame carries the weight of chasing a national jersey for Kazakhstan—before closing the board to draft a research proposal for a distant Ivy library.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 04: Photos Archive -->
+    <section id="archive" class="py-24 md:py-32 px-6 md:px-12 max-w-[1400px] mx-auto border-t border-line">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+            <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-muted mb-3">04 / Visual Archive</p>
+                <h2 class="font-display text-4xl md:text-5xl font-medium tracking-tight">Selected Photos</h2>
+            </div>
+            <p class="text-xs uppercase tracking-[0.16em] text-muted">Place your 4 images in media/</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <article onclick="openDrawer('media/photo-beanie.jpg', 'Photo 01 — Beanie &amp; Jacket')" class="interactive cursor-pointer group reveal">
+                <div class="aspect-[4/5] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
+                    <img src="media/photo-beanie.jpg" alt="Alikhan in beanie and dark jacket" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="hidden text-xs text-muted p-4 text-center">media/photo-beanie.jpg</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-3 border-t border-line mt-3">
+                    <h4 class="font-display font-medium text-sm">Portrait I</h4>
+                    <span class="text-[10px] uppercase tracking-[0.16em] text-muted">01</span>
+                </div>
+            </article>
+
+            <article onclick="openDrawer('media/photo-city.jpg', 'Photo 02 — City Panorama')" class="interactive cursor-pointer group reveal">
+                <div class="aspect-[4/5] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
+                    <img src="media/photo-city.jpg" alt="Alikhan by window overlooking city" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="hidden text-xs text-muted p-4 text-center">media/photo-city.jpg</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-3 border-t border-line mt-3">
+                    <h4 class="font-display font-medium text-sm">City View</h4>
+                    <span class="text-[10px] uppercase tracking-[0.16em] text-muted">02</span>
+                </div>
+            </article>
+
+            <article onclick="openDrawer('media/photo-hallway.jpg', 'Photo 03 — Hallway')" class="interactive cursor-pointer group reveal">
+                <div class="aspect-[4/5] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
+                    <img src="media/photo-hallway.jpg" alt="Alikhan in hallway" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="hidden text-xs text-muted p-4 text-center">media/photo-hallway.jpg</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-3 border-t border-line mt-3">
+                    <h4 class="font-display font-medium text-sm">Hallway</h4>
+                    <span class="text-[10px] uppercase tracking-[0.16em] text-muted">03</span>
+                </div>
+            </article>
+
+            <article onclick="openDrawer('media/photo-classroom.jpg', 'Photo 04 — Presentation Board')" class="interactive cursor-pointer group reveal">
+                <div class="aspect-[4/5] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
+                    <img src="media/photo-classroom.jpg" alt="Alikhan in classroom" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="hidden text-xs text-muted p-4 text-center">media/photo-classroom.jpg</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-3 border-t border-line mt-3">
+                    <h4 class="font-display font-medium text-sm">Session</h4>
+                    <span class="text-[10px] uppercase tracking-[0.16em] text-muted">04</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="border-t border-line py-20 px-6 md:px-12 max-w-[1400px] mx-auto">
+        <div class="grid md:grid-cols-12 gap-10 items-end reveal">
+            <div class="md:col-span-7">
+                <p class="text-[11px] uppercase tracking-[0.2em] text-muted mb-4">05 / Meet Up &amp; Connect</p>
+                <h2 class="font-display text-4xl md:text-6xl font-medium tracking-tight leading-none">
+                    Open to meet nearby<span class="font-serif italic text-muted">.</span>
+                </h2>
+                <p class="text-sm text-muted mt-4 max-w-lg">
+                    If you're nearby and find this portfolio, I'm open to meeting up, talking research or chess, or comparing stories.
+                </p>
+            </div>
+            <div class="md:col-span-5 flex flex-wrap gap-6 md:justify-end text-xs uppercase tracking-[0.16em] font-medium">
+                <a href="#" class="nav-link interactive">Email</a>
+                <a href="#" class="nav-link interactive">Instagram</a>
+                <a href="#" class="nav-link interactive">Telegram</a>
+                <a href="#" class="nav-link interactive">Chess.com</a>
+            </div>
+        </div>
+        <div class="border-t border-line mt-16 pt-6 flex flex-col sm:flex-row justify-between text-[11px] uppercase tracking-[0.16em] text-muted gap-2">
+            <span>&copy; <span id="year"></span> Alikhan</span>
+            <span>KBO 2nd (7th) &amp; 1st (8th) &bull; ~2000 Elo &bull; Pioneer &amp; YYGS Applicant</span>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="drawer" class="fixed inset-0 z-[80] bg-ink/85 backdrop-blur-sm hidden items-center justify-center p-6" onclick="closeDrawer()">
+        <div class="bg-paper border border-line max-w-4xl w-full p-4 md:p-6" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-line pb-4 mb-4">
+                <h3 id="drawer-title" class="text-xs uppercase tracking-[0.18em] font-medium"></h3>
+                <button onclick="closeDrawer()" class="interactive text-xs uppercase tracking-[0.16em] hover:text-muted">Close [ESC]</button>
+            </div>
+            <div id="drawer-content" class="flex items-center justify-center bg-[#E8E6DF] min-h-[280px] overflow-hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('.interactive').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+        });
+
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        function toggleChapter(btn) {
+            btn.parentElement.classList.toggle('open');
+        }
+
+        const drawer = document.getElementById('drawer');
+        const drawerTitle = document.getElementById('drawer-title');
+        const drawerContent = document.getElementById('drawer-content');
+
+        function openDrawer(src, title) {
+            drawerTitle.textContent = title;
+            drawerContent.innerHTML = `<img src="${src}" class="max-h-[70vh] w-auto object-contain" onerror="this.outerHTML='<p class=\\'p-10 text-sm text-muted\\'>Save your photo as <b>${src}</b> inside a <b>media</b> folder next to index.html.</p>'">`;
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+        }
+        function closeDrawer() {
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+            drawerContent.innerHTML = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+        // Local MP3 Auto-Play Controller (uses media/music.mp3)
+        const music = document.getElementById('bg-music');
+        const bars = document.getElementById('sound-bars');
+        const audioLabel = document.getElementById('audio-label');
+        const trackStatus = document.getElementById('track-status');
+        const btnLabel = document.getElementById('btn-label');
+
+        function setPlayingUI(playing) {
+            if (playing) {
+                bars.classList.add('is-playing');
+                audioLabel.textContent = 'Playing';
+                trackStatus.textContent = 'Playing';
+                btnLabel.textContent = 'Pause Sound';
+            } else {
+                bars.classList.remove('is-playing');
+                audioLabel.textContent = 'Sound';
+                trackStatus.textContent = 'Paused';
+                btnLabel.textContent = 'Play Sound';
+            }
+        }
+
+        function tryPlayMusic() {
+            music.volume = 0.7;
+            const promise = music.play();
+            if (promise !== undefined) {
+                promise.then(() => {
+                    setPlayingUI(true);
+                }).catch(() => {
+                    setPlayingUI(false);
+                    trackStatus.textContent = 'Tap anywhere to play';
+                });
+            }
+        }
+
+        function toggleAudio() {
+            if (music.paused) {
+                tryPlayMusic();
+            } else {
+                music.pause();
+                setPlayingUI(false);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', tryPlayMusic);
+
+        function unlockOnFirstAction() {
+            if (music.paused) {
+                tryPlayMusic();
+            }
+            window.removeEventListener('pointerdown', unlockOnFirstAction);
+            window.removeEventListener('keydown', unlockOnFirstAction);
+        }
+        window.addEventListener('pointerdown', unlockOnFirstAction);
+        window.addEventListener('keydown', unlockOnFirstAction);
+    </script>
+</body>
+</html>
