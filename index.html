@@ -137,10 +137,8 @@
     <div class="grain"></div>
     <div id="cursor" class="cursor-dot hidden md:block"></div>
 
-    <!-- Your Attached The Neighbourhood Audio Track -->
-    <audio id="bg-music" src="music.mp3" loop autoplay preload="auto"></audio>
+    <audio id="bg-music" src="music.mp3" loop autoplay playsinline preload="auto"></audio>
 
-    <!-- Header -->
     <header class="fixed top-0 inset-x-0 z-50 bg-paper/85 backdrop-blur-md border-b border-line">
         <div class="max-w-[1400px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
             <a href="#top" class="interactive font-display font-bold tracking-tight text-sm uppercase flex items-center gap-2">
@@ -166,7 +164,6 @@
         </div>
     </header>
 
-    <!-- Hero -->
     <section id="top" class="pt-32 md:pt-44 pb-16 px-6 md:px-12 max-w-[1400px] mx-auto">
         <div class="grid md:grid-cols-12 gap-10 items-end border-b border-line pb-16">
             <div class="md:col-span-8 reveal active">
@@ -187,14 +184,12 @@
             </div>
         </div>
 
-        <!-- Feature Portrait + Music Deck -->
         <div class="mt-12 grid md:grid-cols-12 gap-8 items-start reveal">
             <div class="md:col-span-7 group interactive cursor-pointer" onclick="openDrawer('photo-city.jpg', '01 — City View')">
                 <div class="aspect-[16/9] bg-[#E8E6DF] border border-line overflow-hidden relative flex items-center justify-center">
-                    <img src="media/photo-city.jpg" alt="Alikhan overlooking the city" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-700" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <img src="photo-city.jpg" alt="Alikhan overlooking the city" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-700" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                     <div class="hidden text-center p-8">
-                        <p class="font-serif italic text-xl text-muted">Save image as <span class="underline">photo-city.jpg</span></p>
-                        <p class="text-[11px] uppercase tracking-[0.16em] text-muted mt-2">Create a folder next to index.html</p>
+                        <p class="font-serif italic text-xl text-muted">Image <span class="underline">photo-city.jpg</span> not found</p>
                     </div>
                     <span class="absolute bottom-4 right-4 text-[10px] uppercase tracking-[0.16em] bg-paper/90 px-2.5 py-1 border border-line">Click to expand</span>
                 </div>
@@ -211,25 +206,23 @@
                     </ul>
                 </div>
 
-                <!-- Background Music Status -->
                 <div class="border border-line bg-[#E8E6DF]/60 p-4 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-[10px] uppercase tracking-[0.18em] text-muted">The Neighbourhood — Mix</span>
-                        <span id="track-status" class="text-[10px] uppercase tracking-[0.14em] text-muted">Ready</span>
+                        <span id="track-status" class="text-[10px] uppercase tracking-[0.14em] text-muted">Autoplay</span>
                     </div>
                     <p class="text-xs text-muted leading-relaxed">
-                        Save your audio file to <code class="bg-paper px-1.5 py-0.5 border border-line">music.mp3</code> so it plays automatically on load or first click.
+                        Plays automatically from <code class="bg-paper px-1.5 py-0.5 border border-line">music.mp3</code> when the page opens.
                     </p>
                     <button onclick="toggleAudio()" class="interactive inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] font-medium bg-ink text-paper px-4 py-2 hover:bg-muted transition-colors">
                         <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                        <span id="btn-label">Toggle Sound</span>
+                        <span id="btn-label">Pause Sound</span>
                     </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Editorial Marquee -->
     <div class="border-y border-line py-4 overflow-hidden select-none bg-paper">
         <div class="marquee-track text-xs uppercase tracking-[0.25em] text-muted font-medium">
             <span class="mx-8">KBO 2nd (7th Grade) &bull; 1st (8th Grade)</span> &bull;
@@ -243,7 +236,6 @@
         </div>
     </div>
 
-    <!-- Section 01: Profile -->
     <section id="profile" class="py-24 md:py-32 px-6 md:px-12 max-w-[1400px] mx-auto">
         <div class="grid md:grid-cols-12 gap-12">
             <div class="md:col-span-4 reveal">
@@ -269,7 +261,6 @@
         </div>
     </section>
 
-    <!-- Section 02: Chronicle -->
     <section id="chronicle" class="py-24 md:py-32 px-6 md:px-12 max-w-[1400px] mx-auto border-t border-line">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4 reveal">
             <div>
@@ -327,7 +318,6 @@
         </div>
     </section>
 
-    <!-- Section 03: Highlights / Vignettes -->
     <section id="notes" class="py-24 md:py-32 px-6 md:px-12 max-w-[1400px] mx-auto border-t border-line">
         <div class="grid md:grid-cols-12 gap-12">
             <div class="md:col-span-4 reveal">
@@ -355,14 +345,13 @@
         </div>
     </section>
 
-    <!-- Section 04: Photos Archive -->
     <section id="archive" class="py-24 md:py-32 px-6 md:px-12 max-w-[1400px] mx-auto border-t border-line">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
             <div>
                 <p class="text-[11px] uppercase tracking-[0.2em] text-muted mb-3">04 / Visual Archive</p>
                 <h2 class="font-display text-4xl md:text-5xl font-medium tracking-tight">Selected Photos</h2>
             </div>
-            <p class="text-xs uppercase tracking-[0.16em] text-muted">Place your 4 images in media/</p>
+            <p class="text-xs uppercase tracking-[0.16em] text-muted">Click any photo to expand</p>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -412,7 +401,6 @@
         </div>
     </section>
 
-    <!-- Footer / Contact -->
     <footer id="contact" class="border-t border-line py-20 px-6 md:px-12 max-w-[1400px] mx-auto">
         <div class="grid md:grid-cols-12 gap-10 items-end reveal">
             <div class="md:col-span-7">
@@ -437,7 +425,6 @@
         </div>
     </footer>
 
-    <!-- Lightbox Modal -->
     <div id="drawer" class="fixed inset-0 z-[80] bg-ink/85 backdrop-blur-sm hidden items-center justify-center p-6" onclick="closeDrawer()">
         <div class="bg-paper border border-line max-w-4xl w-full p-4 md:p-6" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between border-b border-line pb-4 mb-4">
@@ -479,7 +466,7 @@
 
         function openDrawer(src, title) {
             drawerTitle.textContent = title;
-            drawerContent.innerHTML = `<img src="${src}" class="max-h-[70vh] w-auto object-contain" onerror="this.outerHTML='<p class=\\'p-10 text-sm text-muted\\'>Save your photo as <b>${src}</b> inside a <b>media</b> folder next to index.html.</p>'">`;
+            drawerContent.innerHTML = `<img src="${src}" class="max-h-[70vh] w-auto object-contain" onerror="this.outerHTML='<p class=\\'p-10 text-sm text-muted\\'>Could not load <b>${src}</b>.</p>'">`;
             drawer.classList.remove('hidden');
             drawer.classList.add('flex');
         }
@@ -490,7 +477,6 @@
         }
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
-        // Local MP3 Auto-Play Controller (uses media/music.mp3)
         const music = document.getElementById('bg-music');
         const bars = document.getElementById('sound-bars');
         const audioLabel = document.getElementById('audio-label');
@@ -511,39 +497,33 @@
             }
         }
 
-        function tryPlayMusic() {
+        async function startMusicImmediately() {
             music.volume = 0.7;
-            const promise = music.play();
-            if (promise !== undefined) {
-                promise.then(() => {
-                    setPlayingUI(true);
-                }).catch(() => {
-                    setPlayingUI(false);
-                    trackStatus.textContent = 'Tap anywhere to play';
-                });
+            music.muted = false;
+            try {
+                await music.play();
+                setPlayingUI(true);
+            } catch (err) {
+                setPlayingUI(false);
+                trackStatus.textContent = 'Blocked by browser';
             }
         }
 
         function toggleAudio() {
             if (music.paused) {
-                tryPlayMusic();
+                startMusicImmediately();
             } else {
                 music.pause();
                 setPlayingUI(false);
             }
         }
 
-        window.addEventListener('DOMContentLoaded', tryPlayMusic);
-
-        function unlockOnFirstAction() {
-            if (music.paused) {
-                tryPlayMusic();
-            }
-            window.removeEventListener('pointerdown', unlockOnFirstAction);
-            window.removeEventListener('keydown', unlockOnFirstAction);
-        }
-        window.addEventListener('pointerdown', unlockOnFirstAction);
-        window.addEventListener('keydown', unlockOnFirstAction);
+        music.addEventListener('play', () => setPlayingUI(true));
+        music.addEventListener('pause', () => setPlayingUI(false));
+        window.addEventListener('DOMContentLoaded', startMusicImmediately);
+        window.addEventListener('load', () => {
+            if (music.paused) startMusicImmediately();
+        });
     </script>
 </body>
 </html>
